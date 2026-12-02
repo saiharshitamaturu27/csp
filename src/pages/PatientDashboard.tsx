@@ -7,9 +7,11 @@ import { PageHeader, StatCard, Badge, EmptyState } from '../components/ui';
 import { format, parseISO, isToday, isFuture } from 'date-fns';
 import { Link } from 'react-router-dom';
 import VoiceAssistant from '../components/VoiceAssistant';
+import VideoCallRoom from '../components/VideoCallRoom';
 
 export default function PatientDashboard() {
   const { lang, profile } = useAuth();
+  const [videoCallAppt, setVideoCallAppt] = useState<Appointment | null>(null);
   const [patientId, setPatientId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [upcomingAppts, setUpcomingAppts] = useState<Appointment[]>([]);
@@ -108,7 +110,16 @@ export default function PatientDashboard() {
                     <p className="text-sm font-medium text-gray-900">{format(parseISO(a.scheduled_at), 'd MMM, h:mm a')}</p>
                     <p className="text-xs text-gray-500">{t(lang, a.type)}{a.reason ? ' · ' + a.reason : ''}</p>
                   </div>
-                  <Badge status={a.status}>{t(lang, a.status)}</Badge>
+                  {a.type === 'video' && a.status === 'scheduled' ? (
+                    <button
+                      onClick={() => setVideoCallAppt(a)}
+                      className="btn-primary text-xs py-1.5 px-3 shrink-0"
+                    >
+                      <Video className="w-3.5 h-3.5" />{t(lang, 'joinCall')}
+                    </button>
+                  ) : (
+                    <Badge status={a.status}>{t(lang, a.status)}</Badge>
+                  )}
                 </div>
               ))}
             </div>
@@ -216,6 +227,10 @@ export default function PatientDashboard() {
       )}
 
       <VoiceAssistant />
+
+      {videoCallAppt && (
+        <VideoCallRoom appointment={videoCallAppt} onEnd={() => setVideoCallAppt(null)} />
+      )}
     </div>
   );
 }
