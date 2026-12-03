@@ -72,22 +72,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signUp = async (email: string, password: string, meta: { full_name: string; role: string; phone?: string; facility?: string; language: string }) => {
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email,
       password,
       options: { data: meta },
     });
     if (error) return { error: error.message };
-    if (data.user) {
-      await supabase.from('profiles').insert({
-        id: data.user.id,
-        full_name: meta.full_name,
-        role: meta.role,
-        phone: meta.phone,
-        facility: meta.facility,
-        language: meta.language,
-      });
-    }
     return { error: null };
   };
 

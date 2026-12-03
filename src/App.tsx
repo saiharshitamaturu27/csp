@@ -37,7 +37,7 @@ function ProtectedRoutes() {
         <Route path="/consultations" element={<Consultations />} />
         <Route path="/maternal" element={<MaternalCare />} />
         <Route path="/vaccinations" element={<Vaccinations />} />
-        <Route path="/inventory" element={<RoleRoute roles={WORKER_ROLES}><Inventory /></RoleRoute>} />
+        <Route path="/inventory" element={<RoleRoute roles={['asha', 'admin']}><Inventory /></RoleRoute>} />
         <Route path="/schemes" element={<Schemes />} />
         <Route path="/education" element={<HealthEducation />} />
         <Route path="/reports" element={<RoleRoute roles={['doctor', 'admin']}><Reports /></RoleRoute>} />

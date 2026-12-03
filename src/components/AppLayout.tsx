@@ -17,7 +17,7 @@ const allNavItems = [
   { to: '/consultations', key: 'consultations', icon: Stethoscope, roles: ['asha', 'doctor', 'admin', 'patient'] },
   { to: '/maternal', key: 'maternal', icon: HeartPulse, roles: ['asha', 'doctor', 'admin', 'patient'] },
   { to: '/vaccinations', key: 'vaccinations', icon: Syringe, roles: ['asha', 'doctor', 'admin', 'patient'] },
-  { to: '/inventory', key: 'inventory', icon: Pill, roles: ['asha', 'doctor', 'admin'] },
+  { to: '/inventory', key: 'inventory', icon: Pill, roles: ['asha', 'admin'] },
   { to: '/schemes', key: 'schemes', icon: Landmark, roles: ['asha', 'doctor', 'admin', 'patient'] },
   { to: '/education', key: 'education', icon: BookOpen, roles: ['asha', 'doctor', 'admin', 'patient'] },
   { to: '/reports', key: 'reports', icon: BarChart3, roles: ['doctor', 'admin'] },
