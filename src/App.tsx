@@ -32,12 +32,12 @@ function ProtectedRoutes() {
       <Routes>
         <Route path="/" element={isPatient ? <PatientDashboard /> : <Dashboard />} />
         <Route path="/my-health" element={isPatient ? <PatientDashboard /> : <Navigate to="/" replace />} />
-        <Route path="/patients" element={<RoleRoute roles={WORKER_ROLES}><Patients /></RoleRoute>} />
+        <Route path="/patients" element={<RoleRoute roles={[...WORKER_ROLES, 'patient']}><Patients /></RoleRoute>} />
         <Route path="/appointments" element={<Appointments />} />
         <Route path="/consultations" element={<Consultations />} />
         <Route path="/maternal" element={<MaternalCare />} />
         <Route path="/vaccinations" element={<Vaccinations />} />
-        <Route path="/inventory" element={<RoleRoute roles={['asha', 'admin']}><Inventory /></RoleRoute>} />
+        <Route path="/inventory" element={<RoleRoute roles={['asha', 'admin', 'patient']}><Inventory /></RoleRoute>} />
         <Route path="/schemes" element={<Schemes />} />
         <Route path="/education" element={<HealthEducation />} />
         <Route path="/reports" element={<RoleRoute roles={['doctor', 'admin']}><Reports /></RoleRoute>} />
